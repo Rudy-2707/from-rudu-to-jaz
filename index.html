@@ -1,0 +1,1253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for special girl from stupid boy</title>
+
+    <style>
+        body {
+            background: #f5ebdd;
+            font-family: Georgia, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100dvh;
+            margin: 0;
+            text-align: center;
+            color: #704747;
+        }
+
+        .envelope {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background: #d99b9b;
+            cursor: pointer;
+            margin: 40px auto;
+            border-radius: 5px;
+            box-shadow: 0 8px 20px #0002;
+        }
+
+        .flap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #c47e7e;
+            clip-path: polygon(0 0, 100% 0, 50% 65%);
+            transform-origin: top;
+            transition: transform 0.7s;
+        }
+
+        .heart {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            color: #a83246;
+            transition: opacity 0.3s;
+        }
+
+        .envelope.open .flap {
+    transform: rotateX(270deg);
+    z-index: 0;
+}
+
+.envelope.open .heart {
+    opacity: 0;
+}
+
+.envelopeLetter {
+    position: absolute;
+    width: 240px;
+    height: 170px;
+    left: 20px;
+    top: 15px;
+    background: #fffdf5;
+    border-radius: 3px;
+    opacity: 0;
+    z-index: 1;
+    transition: transform 0.7s ease, opacity 0.2s;
+}
+
+.envelopeFront {
+    position: absolute;
+    inset: 0;
+    background: #d99b9b;
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 5px;
+    z-index: 2;
+}
+
+.flap {
+    z-index: 3;
+}
+
+.heart {
+    z-index: 4;
+}
+
+.envelope.open .envelopeLetter {
+    opacity: 1;
+    transform: translateY(-65px);
+    transition-delay: 0.4s;
+}
+
+        #scrapbook {
+            display: none;
+            padding: 25px;
+        }
+
+        button {
+            background: #a83246;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        .page {
+    display: none;
+    background: #fffdf5;
+    padding: 40px;
+    width: 100%;
+    min-height: 85dvh;
+    box-sizing: border-box;
+    position: relative;
+    animation: appear 0.5s ease;
+}
+
+#book {
+    width: 100%;
+    min-height: 100dvh;
+}
+
+.navigation {
+    margin: 15px;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.navigation {
+    margin-top: 25px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateX(15px) rotate(2deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#wordContent {
+    width: 100%;
+    max-width: 650px;
+    animation: wordFade 0.7s ease;
+}
+
+#wordGrid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.wordCell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5ebdd;
+    border-radius: 5px;
+    font-size: clamp(12px, 2.5vw, 20px);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.wordCell.selecting {
+    background: #e8b4b8;
+}
+
+.wordCell.found {
+    background: #b54a5a;
+    color: white;
+}
+
+#wordClues {
+    text-align: left;
+    max-width: 500px;
+    margin: 25px auto;
+    line-height: 1.6;
+}
+
+#wordClues h3 {
+    color: #704747;
+    margin-top: 25px;
+}
+
+.completedClue {
+    color: #b54a5a;
+    text-decoration: line-through;
+}
+
+#wordFeedback {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@keyframes wordFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#securityContent {
+    width: 100%;
+    max-width: 550px;
+}
+
+.securityQuestion {
+    text-align: left;
+    margin: 25px 0;
+}
+
+.securityOption {
+    display: block;
+    background: #f5ebdd;
+    padding: 14px;
+    margin: 8px 0;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.securityOption.selected {
+    background: #e8b4b8;
+    border-color: #b54a5a;
+}
+
+.securityOption.correct {
+    background: #dcebd8;
+    border-color: #739b69;
+}
+
+.securityOption.incorrect {
+    background: #f4cccc;
+    border-color: #b54a5a;
+}
+
+#securityFeedback {
+    margin: 25px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.letterImage {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin: 15px auto;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px #0002;
+    cursor: zoom-in;
+}
+
+.page a:has(.letterImage) {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+}
+
+.envelopeLetter h3 {
+    font-size: 18px;
+    color: #a83246;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.envelopeLetter p {
+    font-size: 14px;
+    color: #704747;
+    margin: 0;
+}
+
+#intro h1 {
+    position: relative;
+    top: -50px;
+}
+
+#intro {
+    position: relative;
+    overflow: visible;
+}
+
+#intro {
+    transition: opacity 0.6s ease;
+}
+
+#intro.fadeOut {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#scrapbook.fadeIn {
+    animation: scrapbookReveal 0.8s ease both;
+}
+
+@keyframes scrapbookReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.finalWords {
+    max-width: 650px;
+    font-size: 20px;
+    line-height: 1.8;
+    text-align: center;
+    margin: 25px auto;
+}
+    </style>
+</head>
+
+<body>
+
+    <div id="intro">
+        <h1>rudys big surprise !!😂</h1>
+
+        <div class="envelope" onclick="openLetter()">
+            <div class="envelopeLetter">
+                <h3>to jazzy ♡</h3>
+                <p>from rudu :)</p>
+            </div>
+            <div class="envelopeFront"></div>
+            <div class="flap"></div>
+            <div class="heart">♥</div>
+        </div>
+
+        <p>joking i love you tap on envelope ♡</p>
+        <p>if u want ig</p>
+    </div>
+
+    <div id="scrapbook">
+        <h1>what could this be😯</h1>
+        <p>december surprise... but a good one ?</p>
+        <button onclick="startBook()">lets find out😄</button>
+    </div>
+    <div id="book" style="display: none;">
+
+        <div class="page active">
+
+            <div id="quizIntro">
+                <h1>before i spam u with paragraphs...</h1>
+                <h2>lets see how well you know us!😆</h2>
+                <p>hopefully u do (!?)</p>
+        
+                <button onclick="startQuiz()">
+                    lets find out!!
+                </button>
+            </div>
+        
+            <div id="quizContent" style="display: none;">
+                <h1>who says/does this?</h1>
+        
+                <p id="questionCounter"></p>
+        
+                <h2 id="quote"></h2>
+        
+                <div id="answerButtons">
+                    <button onclick="checkAnswer('rudy')">rudy</button>
+                    <button onclick="checkAnswer('jaz')">jaz</button>
+                </div>
+        
+                <p id="feedback"></p>
+        
+                <button id="nextQuestion"
+                    onclick="nextQuestion()"
+                    style="display: none;">
+                    next question →
+                </button>
+            </div>
+        
+        </div>
+    
+        <div class="page">
+
+            <div id="wordIntro">
+                <h1>what game could be next...</h1>
+                <button onclick="startWordSearch()">click me ☺️</button>
+            </div>
+        
+            <div id="wordContent" style="display: none;">
+        
+                <h1>crossword!!</h1>
+                <h2>but rudy and jaz edition ♡</h2>
+                <p style="font-size: 14px; opacity: 0.75;">
+                    if cannot find all words or ur done with crossword scroll down and skip to page 3 :)
+                </p>
+        
+                <p id="wordProgress">0 / 11 words found</p>
+        
+                <div id="wordGrid"></div>
+        
+                <div id="wordClues">
+                    <h3>horizontal ↔</h3>
+                    <div id="horizontalClues"></div>
+        
+                    <h3>vertical ↕</h3>
+                    <div id="verticalClues"></div>
+        
+                    <h3>diagonal ↗↘</h3>
+                    <div id="diagonalClues"></div>
+                </div>
+        
+                <p id="wordFeedback"></p>
+        
+            </div>
+        
+        </div>
+
+        <div class="page">
+
+            <div id="securityIntro">
+                <h1>⚠️ before you continue ⚠️</h1>
+        
+                <p>only jaZmine (with a "Z" ya) can read the next page.</p>
+        
+                <p>will need to do identity check first 🤨</p>
+        
+                <button onclick="startSecurity()">
+                    click to start quiz!
+                </button>
+            </div>
+        
+            <div id="securityContent" style="display: none;">
+        
+                <h1>identity verification 🔒</h1>
+                <h2>is this acc jaz?</h2>
+        
+                <p>get all 5 correct to open something just for you ♡</p>
+        
+                <div id="securityQuestions"></div>
+        
+                <button onclick="checkSecurity()">
+                    submit answers
+                </button>
+        
+                <p id="securityFeedback"></p>
+        
+                <button id="unlockLetter"
+                    onclick="changePage(1)"
+                    style="display: none;">
+                    your last surprise :) ♡
+                </button>
+        
+            </div>
+        
+        </div>
+        
+        <div class="page">
+            <h1>for the most special girl in the world ♡</h1>
+            <p style="font-size: 14px; opacity: 0.75;">
+                tap on any page to zoom in if u cant read my handwriting 😓
+            </p>
+            
+            <a href="images/page 1 jaz.jpg" target="_blank" rel="noopener">
+                <img src="images/page 1 jaz.jpg" class="letterImage">
+            </a>
+            
+            <a href="images/page 2 jaz.jpg" target="_blank" rel="noopener">
+                <img src="images/page 2 jaz.jpg" class="letterImage">
+            </a>
+            
+            <a href="images/page 3 jaz.jpg" target="_blank" rel="noopener">
+                <img src="images/page 3 jaz.jpg" class="letterImage">
+            </a>
+            
+            <a href="images/page 4 jaz.jpg" target="_blank" rel="noopener">
+                <img src="images/page 4 jaz.jpg" class="letterImage">
+            </a>
+            
+            <a href="images/page 5 jaz.jpg" target="_blank" rel="noopener">
+                <img src="images/page 5 jaz.jpg" class="letterImage">
+            </a>
+            <button onclick="changePage(1)" style="margin-top: 30px;">
+                just a final few words ♡
+            </button>
+        </div>
+
+        <div class="page">
+
+            <h1>just wanted to say...</h1>
+        
+            <p class="finalWords">
+                i know we've been in a tricky spot for a bit now where we r constantly pissed off at eachother and dry with eachother over nothing. just that i hate seeing us like this na, my baby. im really sorry we are in this situation where even calling is exhausting and we are just texting. i always wanna speak to you no matter what. i miss your voice going to sleep i miss talking to you even js as my best friend (even tho ur much more than that), i just miss you as a whole jazmine. i miss our long calls and idk genuinely just wake up sometimes worrying if we are gonna speak or if we are gonna call.
+            
+                <br><br>
+            
+                i know that sometimes i do get dry and silent on call, but i really dont mean it baby. im sorry about last night i just really thought even after waiting 2 hours we would actually call normally, but it just got to me fully. im so sorry for losing that opportunity to finally call you, i love you so much and you know that. i always want to talk im just unsure whats going on with us rn. is a grey area. but no matter what i would wait any time in the world to talk to you. genuinely. i never want to fall out with you, n i hate that feeling thats why so sensitive sometimes. just dont want to lose you ever. 
+            
+                <br><br>
+            
+                you mean the world to me jaz. i know the last few letters were a lot to read and here i am writing a few more paragraphs, but there so much more i want to write and could go on about. theres so much i want to say, so much i want to do with you, so much i wanna see in our future together. i hate being dry over things it really does hurt me, especially seeing you dry or tired over our conversations. i love you the most jazmine, and im so grateful to have such a beautiful girl by my side that does make me feel seen. thank you for being by my side, and i cant wait to see what we do in the future. i could never want anyone else to be with and be more proud to say that yk jazmine chainani is MY girlfriend. no matter what you say to this letter or how you feel, i will always feel like the most special boy knowing that i had the chance to talk to you like this, and have such a beautiful relationship with you. even if things go wrong between us ever (praying it never does), please remember that i will cherish all the moments we have had and will remember you forever. thank you jazmine, no matter how you feel, for the past 8 months. i love you so much my baby mwah :) ♡ also sorry if the website is so shitty i coded it from scratch 😓
+
+                <br><br>
+
+                - rudy
+            </p>
+        
+        </div>
+    
+        <div class="navigation">
+            <button onclick="changePage(-1)">←</button>
+            <span id="counter">1 / 5</span>
+            <button onclick="changePage(1)">→</button>
+        </div>
+    
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script>
+        function openLetter() {
+    const envelope = document.querySelector(".envelope");
+    const intro = document.getElementById("intro");
+    const scrapbook = document.getElementById("scrapbook");
+
+    if (envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+        intro.classList.add("fadeOut");
+
+        setTimeout(() => {
+            intro.style.display = "none";
+            scrapbook.style.display = "block";
+            scrapbook.classList.add("fadeIn");
+        }, 600);
+
+    }, 2750);
+}
+        function startBook() {
+    document.getElementById("scrapbook").style.display = "none";
+    document.getElementById("book").style.display = "block";
+}
+
+let currentPage = 0;
+
+function changePage(direction) {
+    const pages = document.querySelectorAll(".page");
+    const next = currentPage + direction;
+
+    if (next < 0 || next >= pages.length) return;
+
+    if (next === 3 && !letterUnlocked) {
+    alert("no cheating answer quiz first ☺️");
+    return;
+}
+
+    pages[currentPage].classList.remove("active");
+    currentPage = next;
+    pages[currentPage].classList.add("active");
+
+    document.getElementById("counter").textContent =
+    (currentPage + 1) + " / " + pages.length;
+
+window.scrollTo(0, 0);
+}
+function startQuiz() {
+    document.getElementById("quizIntro").style.display = "none";
+    document.getElementById("quizContent").style.display = "block";
+}
+
+const questions = [
+    {
+        quote: "bitchhhhhh ugh",
+        answer: "jaz",
+        correct: "who wouldve guessed😅",
+        wrong: "ok now i do thanks to u ❤️ but try again"
+    },
+    {
+        quote: "why r u so like mmmmm",
+        answer: "rudy",
+        correct: "why so mmm?",
+        wrong: "maybe u dont acc know me try again"
+    },
+    {
+        quote: "ion even currrrrr like",
+        answer: "jaz",
+        correct: "wait like... acc...?",
+        //uhh change later
+        //also this is NOT the IDE this is vs code
+        wrong: "sorry i DO gaf😒 try again"
+    },
+    {
+        quote: "always mocks the other person",
+        answer: "jaz",
+        correct: "😒😒😒😒😒😒😒😒😒u just wait",
+        wrong: "learnt from the best but try again☺️",
+        noQuotes: true
+    },
+    {
+        quote: "who always dies first in 2player obbies",
+        answer: "jaz",
+        correct: "😂😂😂😂😂",
+        wrong: "??😡😡😡 wrong",
+        noQuotes: true
+    },
+    {
+        quote: "who cant guess where countries are",
+        answer: "jaz",
+        correct: "is spain in likee south america ? (joking ily ur smart asf)",
+        wrong: "immm never talking to u😇 try again.",
+        noQuotes: true
+    },
+    {
+        quote: "who does the ABSOLUTE most",
+        answer: "rudy",
+        correct: "im sorry for stressing u out ily 😓",
+        wrong: "not as much as me... try again",
+        noQuotes: true
+    },
+    {
+        quote: "who got a 9 streak in guess my country",
+        answer: "jaz",
+        correct: "🫩🫩 (proud of u)",
+        wrong: "streak of 3 is close enough but try again",
+        noQuotes: true
+    },
+    {
+        quote: "who is borderline illiterate and cant speak properly",
+        answer: "rudy",
+        correct: "😓😓 thanks for correcting me always love you",
+        wrong: "thank you for helping me with paper 2 ilysm ❤️",
+        noQuotes: true
+    },
+    //come back to this section first finish crossword
+    {
+        quote: "who texts first...",
+        answer: "rudy",
+        correct: "i love you, you also text first thank u for that 😄",
+        wrong: "okay sometimes... but try again",
+        noQuotes: true
+    },
+];
+
+let currentQuestion = 0;
+
+function showQuestion() {
+    const question = questions[currentQuestion];
+
+document.getElementById("quote").textContent =
+    question.noQuotes
+        ? question.quote
+        : '"' + question.quote + '"';
+
+    document.getElementById("questionCounter").textContent =
+        "question " + (currentQuestion + 1) + " / " + questions.length;
+
+    document.getElementById("feedback").textContent = "";
+
+    document.getElementById("nextQuestion").style.display = "none";
+
+    document.getElementById("answerButtons").style.display = "block";
+}
+
+function checkAnswer(answer) {
+    const question = questions[currentQuestion];
+
+    if (answer === question.answer) {
+        document.getElementById("feedback").textContent =
+            question.correct || "correct!!";
+
+        document.getElementById("nextQuestion").style.display =
+            "inline-block";
+
+        document.getElementById("answerButtons").style.display =
+            "none";
+    } else {
+        document.getElementById("feedback").textContent =
+            question.wrong || "you suck";
+    }
+}
+
+function nextQuestion() {
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+    } else {
+        document.getElementById("quote").textContent =
+            "congrats baby ❤️";
+
+        document.getElementById("feedback").textContent =
+            "you do know us !!! click on the next button below for next surprise 😇";
+
+        document.getElementById("questionCounter").textContent = "";
+
+        document.getElementById("nextQuestion").style.display = "none";
+    }
+}
+
+showQuestion();
+
+function startWordSearch() {
+    document.getElementById("wordIntro").style.display = "none";
+    document.getElementById("wordContent").style.display = "block";
+}
+
+const wordList = [
+    {
+        word: "PISS",
+        clue: "i always ____ you off (acc?)",
+        direction: "horizontal"
+    },
+    {
+        word: "LOVE",
+        clue: "i ____ you :)",
+        direction: "horizontal"
+    },
+    {
+        word: "DTM",
+        clue: "i (we) love to ____",
+        direction: "horizontal"
+    },
+    {
+        word: "MAY",
+        clue: "we first started talking in ____",
+        direction: "horizontal"
+    },
+    {
+        word: "SORRY",
+        clue: "the word i most often say to you is ____ (esp when argue)",
+        direction: "vertical"
+    },
+    {
+        word: "POLEESH",
+        clue: "i always pronounce police as ____",
+        direction: "vertical"
+    },
+    {
+        word: "DEMONOLOGY",
+        clue: "first game we ever played was ____",
+        direction: "vertical"
+    },
+    {
+        word: "IDGAF",
+        clue: "your favourite 5 letter word to say when ur mad at me",
+        direction: "vertical"
+    },
+    {
+        word: "ROBLOX",
+        clue: "our favourite game is ____",
+        direction: "diagonal"
+    },
+    {
+        word: "FIVE",
+        clue: "ma punched me for calling you till ____ in the morning 😓 (hint it was very late)",
+        direction: "diagonal"
+    },
+    {
+        word: "SIX",
+        clue: "we can call on average for ____ hours (and text longer after)",
+        direction: "diagonal"
+    }
+];
+const gridSize = 12;
+let wordGrid = [];
+
+const wordDirections = {
+    horizontal: [[0, 1]],
+    vertical: [[1, 0]],
+    diagonal: [[1, 1], [1, -1]]
+};
+
+function generateWordGrid() {
+    while (true) {
+        wordGrid = Array.from(
+            { length: gridSize },
+            () => Array(gridSize).fill("")
+        );
+
+        let success = true;
+
+        for (const item of wordList) {
+            if (!placeWord(item)) {
+                success = false;
+                break;
+            }
+        }
+
+        if (success) break;
+    }
+
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+            if (wordGrid[r][c] === "") {
+                wordGrid[r][c] =
+                    alphabet[Math.floor(Math.random() * 26)];
+            }
+        }
+    }
+
+    renderWordGrid();
+    renderWordClues();
+}
+
+function placeWord(item) {
+    const directions = wordDirections[item.direction];
+
+    for (let attempt = 0; attempt < 500; attempt++) {
+        const [dr, dc] = directions[
+            Math.floor(Math.random() * directions.length)
+        ];
+
+        const row = Math.floor(Math.random() * gridSize);
+        const col = Math.floor(Math.random() * gridSize);
+
+        let positions = [];
+        let valid = true;
+
+        for (let i = 0; i < item.word.length; i++) {
+            const r = row + i * dr;
+            const c = col + i * dc;
+
+            if (
+                r < 0 || r >= gridSize ||
+                c < 0 || c >= gridSize
+            ) {
+                valid = false;
+                break;
+            }
+
+            if (
+                wordGrid[r][c] !== "" &&
+                wordGrid[r][c] !== item.word[i]
+            ) {
+                valid = false;
+                break;
+            }
+
+            positions.push([r, c]);
+        }
+
+        if (valid) {
+            positions.forEach(([r, c], i) => {
+                wordGrid[r][c] = item.word[i];
+            });
+
+            item.positions = positions;
+            item.found = false;
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function renderWordGrid() {
+    const grid = document.getElementById("wordGrid");
+
+    grid.innerHTML = "";
+
+    for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+            const cell = document.createElement("div");
+
+            cell.className = "wordCell";
+            cell.textContent = wordGrid[r][c];
+
+            cell.dataset.row = r;
+            cell.dataset.col = c;
+
+            grid.appendChild(cell);
+        }
+    }
+}
+
+function renderWordClues() {
+    document.getElementById("horizontalClues").innerHTML = "";
+    document.getElementById("verticalClues").innerHTML = "";
+    document.getElementById("diagonalClues").innerHTML = "";
+
+    wordList.forEach((item, index) => {
+        const clue = document.createElement("p");
+
+        clue.id = "clue-" + index;
+        clue.textContent = item.clue;
+
+        document.getElementById(
+            item.direction + "Clues"
+        ).appendChild(clue);
+    });
+}
+
+generateWordGrid();
+
+const gridElement = document.getElementById("wordGrid");
+
+let isSelecting = false;
+let startCell = null;
+let selectedCells = [];
+
+function clearSelection() {
+    document.querySelectorAll(".wordCell.selecting")
+        .forEach(cell => cell.classList.remove("selecting"));
+
+    selectedCells = [];
+}
+
+function selectLetters(endCell) {
+    clearSelection();
+
+    const startRow = Number(startCell.dataset.row);
+    const startCol = Number(startCell.dataset.col);
+
+    const endRow = Number(endCell.dataset.row);
+    const endCol = Number(endCell.dataset.col);
+
+    const rowDiff = endRow - startRow;
+    const colDiff = endCol - startCol;
+
+    // Only allow straight or diagonal lines
+    if (
+        rowDiff !== 0 &&
+        colDiff !== 0 &&
+        Math.abs(rowDiff) !== Math.abs(colDiff)
+    ) {
+        return;
+    }
+
+    const dr = Math.sign(rowDiff);
+    const dc = Math.sign(colDiff);
+
+    const length = Math.max(
+        Math.abs(rowDiff),
+        Math.abs(colDiff)
+    ) + 1;
+
+    for (let i = 0; i < length; i++) {
+        const r = startRow + i * dr;
+        const c = startCol + i * dc;
+
+        const cell = gridElement.querySelector(
+            `[data-row="${r}"][data-col="${c}"]`
+        );
+
+        cell.classList.add("selecting");
+        selectedCells.push(cell);
+    }
+}
+
+gridElement.addEventListener("pointerdown", event => {
+    const cell = event.target.closest(".wordCell");
+
+    if (!cell || isSelecting) return;
+
+    event.preventDefault();
+
+    isSelecting = true;
+    startCell = cell;
+
+    gridElement.setPointerCapture(event.pointerId);
+
+    selectLetters(cell);
+});
+
+gridElement.addEventListener("pointermove", event => {
+    if (!isSelecting) return;
+
+    const cell = document.elementFromPoint(
+        event.clientX,
+        event.clientY
+    )?.closest(".wordCell");
+
+    if (cell && gridElement.contains(cell)) {
+        selectLetters(cell);
+    }
+});
+
+gridElement.addEventListener("pointerup", event => {
+    if (!isSelecting) return;
+
+    const cell = document.elementFromPoint(
+        event.clientX,
+        event.clientY
+    )?.closest(".wordCell");
+
+    if (cell && gridElement.contains(cell)) {
+        selectLetters(cell);
+        checkSelectedWord();
+    }
+
+    isSelecting = false;
+    startCell = null;
+
+    clearSelection();
+});
+
+gridElement.addEventListener("pointercancel", () => {
+    isSelecting = false;
+    startCell = null;
+    clearSelection();
+});
+
+function checkSelectedWord() {
+    const selectedWord = selectedCells
+        .map(cell => cell.textContent)
+        .join("");
+
+    const reversedWord = selectedWord
+        .split("")
+        .reverse()
+        .join("");
+
+    const positions = selectedCells.map(cell => [
+        Number(cell.dataset.row),
+        Number(cell.dataset.col)
+    ]);
+
+    const item = wordList.find(word =>
+        !word.found &&
+        (
+            word.word === selectedWord ||
+            word.word === reversedWord
+        ) &&
+        (
+            JSON.stringify(word.positions) ===
+            JSON.stringify(positions) ||
+            JSON.stringify(word.positions) ===
+            JSON.stringify([...positions].reverse())
+        )
+    );
+
+    if (!item) return;
+
+    item.found = true;
+
+    selectedCells.forEach(cell => {
+        cell.classList.add("found");
+    });
+
+    const index = wordList.indexOf(item);
+
+    const clue = document.getElementById("clue-" + index);
+
+    clue.textContent = item.clue.includes("____")
+        ? item.clue.replace("____", item.word)
+        : item.clue + " (" + item.word + ")";
+
+    clue.classList.add("completedClue");
+
+    const foundCount = wordList.filter(
+        word => word.found
+    ).length;
+
+    document.getElementById("wordProgress").textContent =
+        foundCount + " / " + wordList.length + " words found";
+
+        if (foundCount === wordList.length) {
+            document.getElementById("wordFeedback").textContent =
+                "congrats baby 😸❤️ click on the next button for final page";
+
+        confetti({
+            particleCount: 150,
+            spread: 100,
+            origin: { y: 0.6 },
+            colors: ["#b54a5a", "#e8b4b8", "#ff6b81", "#ffffff", "#6495ed"]
+            });
+        }
+}
+
+const securityQuestions = [
+    {
+        question: "which class do i skip the most?",
+        options: ["calc 2", "chemistry", "engineering"],
+        answer: "calc 2"
+    },
+    {
+        question: "what time do i usually end up sleeping?",
+        options: ["1am", "3am", "5am", "7am"],
+        answer: "5am"
+    },
+    {
+        question: "whats my MAIN(!!) excuse for not studying?",
+        options: [
+            "ma is calling (never pick up..)",
+            "im in class (rarely)",
+            "too tired (ok but not rlly)",
+            "playing racing game (this is exactly why i get 76)"
+        ],
+        answer: "playing racing game (this is exactly why i get 76)"
+    },
+    {
+        question: "what do i look forward to the MOST (top priority) every day?",
+        options: [
+            "gym (🤨🤨)",
+            "sleeping",
+            "calling you :)",
+            "eating"
+        ],
+        answer: "calling you :)"
+    },
+    {
+        question: "whats my morning schedule?",
+        options: [
+            "check email (10k unread btw)",
+            "stalk u 😓😓😓😓 eh",
+            "check the time (class started an hr ago..)",
+            "go back to sleep (kinda)"
+        ],
+        answer: "stalk u 😓😓😓😓 eh"
+    }
+];
+
+let securityAnswers = {};
+let letterUnlocked = false;
+
+function startSecurity() {
+    document.getElementById("securityIntro").style.display = "none";
+    document.getElementById("securityContent").style.display = "block";
+}
+
+function renderSecurity() {
+    const container = document.getElementById("securityQuestions");
+
+    container.innerHTML = "";
+
+    securityQuestions.forEach((item, index) => {
+        const question = document.createElement("div");
+
+        question.className = "securityQuestion";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = (index + 1) + ". " + item.question;
+
+        question.appendChild(heading);
+
+        item.options.forEach(option => {
+            const button = document.createElement("div");
+
+            button.className = "securityOption";
+            button.textContent = option;
+
+            button.onclick = () => {
+                if (letterUnlocked) return;
+
+                securityAnswers[index] = option;
+
+                question.querySelectorAll(".securityOption")
+                    .forEach(el => {
+                        el.classList.remove(
+                            "selected",
+                            "correct",
+                            "incorrect"
+                        );
+                    });
+
+                button.classList.add("selected");
+            };
+
+            question.appendChild(button);
+        });
+
+        container.appendChild(question);
+    });
+}
+
+renderSecurity();
+
+function checkSecurity() {
+    if (letterUnlocked) return;
+
+    const feedback = document.getElementById("securityFeedback");
+
+    if (Object.keys(securityAnswers).length < securityQuestions.length) {
+        feedback.textContent = "answer everything first 😡😡";
+        return;
+    }
+
+    let score = 0;
+
+    const questions = document.querySelectorAll(".securityQuestion");
+
+    securityQuestions.forEach((item, index) => {
+        const options = questions[index].querySelectorAll(".securityOption");
+
+        options.forEach(option => {
+            option.classList.remove("correct", "incorrect");
+
+            if (option.textContent === securityAnswers[index]) {
+                if (securityAnswers[index] === item.answer) {
+                    option.classList.add("correct");
+                    score++;
+                } else {
+                    option.classList.add("incorrect");
+                }
+            }
+        });
+    });
+
+    if (score === securityQuestions.length) {
+        letterUnlocked = true;
+
+        feedback.innerHTML =
+            "hi my baby 😆<br><br>" +
+            "ok good its acc you reading this<br><br>" +
+            "anyways click the button below  ❤️";
+
+        document.getElementById("unlockLetter").style.display = "inline-block";
+
+        if (typeof confetti === "function") {
+            confetti({
+                particleCount: 200,
+                spread: 120,
+                origin: { y: 0.6 },
+                colors: [
+                    "#b54a5a",
+                    "#e8b4b8",
+                    "#6495ed",
+                    "#ff6b81"
+                ]
+            });
+        }
+    } else {
+        feedback.textContent =
+            score + "/5 ?? heyy r u rlly jaz? or is it _____? 😒 try again";
+    }
+}
+
+    </script>
+
+</body>
+</html>
